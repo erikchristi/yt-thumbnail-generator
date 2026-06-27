@@ -57,6 +57,12 @@ copy .env.example .env
 
 ## Benutzung
 
+**Geführt mit Claude Code:** Sag einfach **„mach mir ein Thumbnail zu *<Thema>*"** – Claude
+stellt die richtigen Rückfragen (Foto ja/nein, Elemente, Logos, Namen, Layout) und baut den
+passenden Befehl. Details: [`THUMBNAIL.md`](THUMBNAIL.md).
+
+**Direkt per CLI:**
+
 ```powershell
 # Einfachstes Beispiel (generate-Pfad, falls 02_vorlagen leer ist)
 python thumbnail.py "Claude Code kostenlos nutzen"
@@ -108,11 +114,14 @@ python thumbnail.py "Claude Code Agents" --scene --note "ich zeige mit dem Zeige
 Du kannst die Texte ohne Code-Änderung tunen:
 
 - [`prompts/brand.md`](prompts/brand.md) — deine **Brand-Guidelines** (Markenfarben,
-  Schrift-Feel, Tonalität, No-Gos). Wird vor jedes Topic gehängt → konsistenter Look.
-  Das Setup hilft dir, diese Datei zu befüllen.
+  Hintergrund-Look, Schrift-Feel, Tonalität, No-Gos). Wird vor jedes Topic gehängt →
+  konsistenter Look. **Trag hier deine eigene Marke ein** (die mitgelieferte Version ist nur
+  ein Beispiel). Optional kannst du mit den Markern `## WITH_PERSON` / `## WITHOUT_PERSON`
+  einen **adaptiven Look** definieren – ein Absatz greift mit deinem Foto, der andere ohne
+  (`--no-me`). Das Setup hilft dir, die Datei an deine Marke anzupassen.
 - [`prompts/master_prompt.md`](prompts/master_prompt.md) — deine Headline-/Hierarchie-Regeln.
-- [`prompts/style_preamble.md`](prompts/style_preamble.md) — visueller Stil (Komposition,
-  gelbe Highlight-Farbe `#FACC15`, Premium-Look).
+- [`prompts/style_preamble.md`](prompts/style_preamble.md) — allgemeiner visueller Stil
+  (Komposition, Lesbarkeit, Premium-Look). Markenspezifische Farben gehören in `brand.md`.
 - [`prompts/scene_block.md`](prompts/scene_block.md) — Regeln für `--scene` (Topic-Verständnis,
   Element-Ableitung, Varianten bei Gruppen-Topics).
 

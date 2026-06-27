@@ -42,15 +42,22 @@ Ausgaben schreiben.**
   <https://platform.openai.com/api-keys>; die Bilderzeugung kostet pro Bild.
 
 ### 5. Brand-Guidelines abfragen
-- Datei `prompts/brand.md` öffnen. Sie enthält Defaults (gelber Hook `#FACC15`,
-  dunkler Tech-Look, bold/condensed Typo, Tonalität, No-Gos).
-- Den User fragen, ob er das anpassen will – z.B.:
-  - Hook-/Highlight-Farbe und weitere Markenfarben
-  - Schrift-Gefühl (z.B. condensed, rund, technisch)
-  - Tonalität (z.B. seriös vs. hype) und Zielgruppe
-  - No-Gos (Dinge, die nie im Thumbnail auftauchen sollen)
-- Antworten in `prompts/brand.md` eintragen. Will der User nichts ändern, bleiben die
-  Defaults stehen.
+- Datei `prompts/brand.md` öffnen. Sie definiert den Marken-Look, der vor jedes Topic
+  gehängt wird. Die mitgelieferte Version enthält **Beispiel-Werte** – frag den User nach
+  **seiner eigenen Marke** und **ersetze** die Beispiele damit:
+  - **Markenfarben:** Hook-/Highlight-Farbe (z.B. ein kräftiger Akzent), Hintergrund-/
+    Grundfarben, Textfarbe.
+  - **Hintergrund-Look:** wie soll der Hintergrund aussehen (z.B. schlicht dunkel, Verlauf,
+    Textur, Farbfläche)? Bewusst offen – das ist Geschmackssache pro Kanal.
+  - **Schrift-Gefühl:** z.B. bold/condensed, rund, technisch, seriös.
+  - **Tonalität & Zielgruppe:** z.B. seriös vs. hype; an wen richtet sich der Kanal.
+  - **No-Gos:** Dinge, die nie im Thumbnail auftauchen sollen.
+- **Optional – adaptiver Look mit/ohne Foto:** `prompts/brand.md` kann zwei markierte
+  Absätze enthalten (`## WITH_PERSON` / `## WITHOUT_PERSON`). Wenn ein Foto genutzt wird,
+  greift der erste, sonst der zweite – praktisch, um z.B. den Hintergrund je nach Foto
+  unterschiedlich zu gestalten. Ohne diese Marker gilt der ganze Text immer.
+- Antworten in `prompts/brand.md` eintragen. Will der User nichts ändern, bleibt die
+  mitgelieferte Version stehen.
 
 ### 6. Eigene Bilder hinterlegen (optional)
 - Foto(s) von sich → `02_vorlagen/ich/` (Gesicht wird bewahrt).
@@ -68,6 +75,8 @@ Ausgaben schreiben.**
   `--model gpt-image-1` testen).
 
 ### 8. Fertig
-- Kurz zusammenfassen, dass alles läuft, und auf `README.md` für alle Flags
-  (`--scene`, `--note`, `--assets`, `--n`, `--size`, …) und das Anpassen der
-  `prompts/`-Dateien verweisen.
+- Kurz zusammenfassen, dass alles läuft. Für den Alltag auf **`THUMBNAIL.md`** verweisen:
+  dort kann der User einfach „mach mir ein Thumbnail zu *<Thema>*" sagen und wird durch die
+  richtigen Rückfragen geführt.
+- Für alle Flags (`--scene`, `--note`, `--assets`, `--n`, `--size`, …) und das Anpassen der
+  `prompts/`-Dateien auf `README.md` verweisen.

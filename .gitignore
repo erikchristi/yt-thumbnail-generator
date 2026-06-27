@@ -9,6 +9,9 @@ __pycache__/
 # Generierte Thumbnails (Output) – bei Bedarf entfernen, falls du sie versionieren willst
 01_fertig/*.png
 
+# Privates Marken-Kit (Logos/Fonts/Tokens – nicht oeffentlich)
+brand-guidelines/
+
 # Private Referenzbilder / Assets (jeder nutzt eigene)
 02_vorlagen/ich/*
 02_vorlagen/stil/*

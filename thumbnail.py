@@ -109,14 +109,15 @@ def build_reference_block(me_count: int, style_count: int, asset_count: int = 0)
     return "\n".join(lines)
 
 
-def build_scene_block(has_me: bool) -> str:
-    """Scene-Block laden und den zur Foto-Situation passenden Absatz auswaehlen.
+def select_person_variant(filename: str, has_me: bool) -> str:
+    """Prompt-Datei laden und den zur Foto-Situation passenden Absatz auswaehlen.
 
-    Die Datei prompts/scene_block.md enthaelt einen gemeinsamen Kopf und zwei markierte
-    Absaetze ('## WITH_PERSON' / '## WITHOUT_PERSON'). Je nach has_me wird nur einer davon
-    angehaengt, der jeweils andere weggelassen.
+    Die Datei kann einen gemeinsamen Kopf und zwei markierte Absaetze enthalten
+    ('## WITH_PERSON' / '## WITHOUT_PERSON'). Je nach has_me wird nur einer davon
+    angehaengt, der jeweils andere weggelassen. Fehlen die Marker, wird der komplette
+    Text unveraendert verwendet (abwaertskompatibel).
     """
-    text = read_prompt_file("scene_block.md")
+    text = read_prompt_file(filename)
     if not text:
         return ""
 
@@ -130,6 +131,20 @@ def build_scene_block(has_me: bool) -> str:
     with_part, without_part = rest.split(other, 1)
     chosen = with_part if has_me else without_part
     return f"{head.strip()}\n\n{chosen.strip()}"
+
+
+def build_scene_block(has_me: bool) -> str:
+    """Scene-Block (prompts/scene_block.md) je nach Foto-Situation auswaehlen."""
+    return select_person_variant("scene_block.md", has_me)
+
+
+def build_brand_block(has_me: bool) -> str:
+    """Brand-Block (prompts/brand.md) je nach Foto-Situation auswaehlen.
+
+    Mit Foto: dezenter Marken-Hintergrund (Raster zurueckhaltend); ohne Foto: kraeftiger
+    Marken-Look. Ohne Marker in brand.md wird der ganze Text verwendet.
+    """
+    return select_person_variant("brand.md", has_me)
 
 
 def build_note_block(note: str) -> str:
@@ -160,8 +175,9 @@ def build_prompt(
 ) -> str:
     """Style-Preamble + Brand + (optional) Masterprompt + Referenz-Block + Scene + Note + Topic zusammenbauen."""
     parts = [read_prompt_file("style_preamble.md")]
-    # Brand-Guidelines direkt nach dem Style-Block; leere/fehlende Datei -> no-op.
-    parts.append(read_prompt_file("brand.md"))
+    # Brand-Guidelines direkt nach dem Style-Block; adaptiv je nach Foto-Situation.
+    # Leere/fehlende Datei -> no-op (select_person_variant liefert "").
+    parts.append(build_brand_block(has_me=me_count > 0))
     if use_master:
         parts.append(read_prompt_file("master_prompt.md"))
     ref_block = build_reference_block(me_count, style_count, asset_count)
@@ -307,14 +323,15 @@ def generate(args: argparse.Namespace) -> int:
 
     me_dir = resolve(args.me)
     style_dir = resolve(args.style)
-    asset_dir = resolve(args.assets)
+    # --assets ist optional: nur aufloesen, wenn gesetzt (sonst args.assets == None).
+    asset_dir = resolve(args.assets) if args.assets else None
     output_dir = resolve(args.output)
 
     # --no-me ignoriert die eigenen Fotos komplett (kein Identitaets-Anchor).
     me_files = [] if args.no_me else load_reference_images(me_dir)
     style_files = load_reference_images(style_dir)
     # Assets (Logos/Icons) nur laden, wenn --assets gesetzt ist.
-    asset_files = load_reference_images(asset_dir) if args.assets else []
+    asset_files = load_reference_images(asset_dir) if asset_dir else []
     # Reihenfolge ist wichtig: erst 'ich', dann 'stil', dann 'assets' (passend zum Referenz-Block).
     ref_files = me_files + style_files + asset_files
 
@@ -334,11 +351,11 @@ def generate(args: argparse.Namespace) -> int:
         print(f"Regie-Anweisung: {args.note}")
 
     if ref_files:
+        asset_info = f", {len(asset_files)} Asset(s) aus '{asset_dir}'" if asset_dir else ""
         print(
             f"images.edit ({args.model}): "
             f"{len(me_files)} Foto(s) von dir aus '{me_dir}', "
-            f"{len(style_files)} Stilvorlage(n) aus '{style_dir}', "
-            f"{len(asset_files)} Asset(s) aus '{asset_dir}'."
+            f"{len(style_files)} Stilvorlage(n) aus '{style_dir}'{asset_info}."
         )
     else:
         print(
