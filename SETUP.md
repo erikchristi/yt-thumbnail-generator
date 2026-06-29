@@ -42,22 +42,11 @@ Ausgaben schreiben.**
   <https://platform.openai.com/api-keys>; die Bilderzeugung kostet pro Bild.
 
 ### 5. Brand-Guidelines abfragen
-- Datei `prompts/brand.md` öffnen. Sie definiert den Marken-Look, der vor jedes Topic
-  gehängt wird. Die mitgelieferte Version enthält **Beispiel-Werte** – frag den User nach
-  **seiner eigenen Marke** und **ersetze** die Beispiele damit:
-  - **Markenfarben:** Hook-/Highlight-Farbe (z.B. ein kräftiger Akzent), Hintergrund-/
-    Grundfarben, Textfarbe.
-  - **Hintergrund-Look:** wie soll der Hintergrund aussehen (z.B. schlicht dunkel, Verlauf,
-    Textur, Farbfläche)? Bewusst offen – das ist Geschmackssache pro Kanal.
-  - **Schrift-Gefühl:** z.B. bold/condensed, rund, technisch, seriös.
-  - **Tonalität & Zielgruppe:** z.B. seriös vs. hype; an wen richtet sich der Kanal.
-  - **No-Gos:** Dinge, die nie im Thumbnail auftauchen sollen.
-- **Optional – adaptiver Look mit/ohne Foto:** `prompts/brand.md` kann zwei markierte
-  Absätze enthalten (`## WITH_PERSON` / `## WITHOUT_PERSON`). Wenn ein Foto genutzt wird,
-  greift der erste, sonst der zweite – praktisch, um z.B. den Hintergrund je nach Foto
-  unterschiedlich zu gestalten. Ohne diese Marker gilt der ganze Text immer.
-- Antworten in `prompts/brand.md` eintragen. Will der User nichts ändern, bleibt die
-  mitgelieferte Version stehen.
+- Den User fragen, ob er bereits ein Design-Beispiel oder Thumbnail-Vorlage hat, das er
+  in `02_vorlagen/stil/` ablegen möchte – dann wird der Look daraus übernommen.
+- Falls kein Design vorhanden: nach den **Markenfarben** fragen (Akzentfarbe,
+  Hintergrundfarbe, Textfarbe) und diese in `prompts/brand.md` eintragen.
+- Will der User weder noch, bleibt die mitgelieferte Beispiel-Version stehen.
 
 ### 6. Eigene Bilder hinterlegen (optional)
 - Foto(s) von sich → `02_vorlagen/ich/` (Gesicht wird bewahrt).
