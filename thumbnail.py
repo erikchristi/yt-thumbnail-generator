@@ -139,12 +139,15 @@ def build_scene_block(has_me: bool) -> str:
 
 
 def build_brand_block(has_me: bool) -> str:
-    """Brand-Block (prompts/brand.md) je nach Foto-Situation auswaehlen.
+    """Brand-Block je nach Foto-Situation auswaehlen.
 
-    Mit Foto: dezenter Marken-Hintergrund (Raster zurueckhaltend); ohne Foto: kraeftiger
-    Marken-Look. Ohne Marker in brand.md wird der ganze Text verwendet.
+    Bevorzugt die persoenliche `prompts/brand.md`; fehlt sie (frischer Clone, da privat
+    gehalten), wird `prompts/brand.example.md` als Fallback genutzt, damit das Tool
+    out-of-the-box laeuft. Mit Foto: dezenter Marken-Hintergrund; ohne Foto: kraeftiger
+    Look. Ohne WITH_PERSON/WITHOUT_PERSON-Marker wird der ganze Text verwendet.
     """
-    return select_person_variant("brand.md", has_me)
+    name = "brand.md" if (PROMPTS_DIR / "brand.md").exists() else "brand.example.md"
+    return select_person_variant(name, has_me)
 
 
 def build_note_block(note: str) -> str:

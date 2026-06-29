@@ -42,11 +42,15 @@ Ausgaben schreiben.**
   <https://platform.openai.com/api-keys>; die Bilderzeugung kostet pro Bild.
 
 ### 5. Brand-Guidelines abfragen
+- Falls noch keine `prompts/brand.md` existiert, aus der Vorlage anlegen:
+  `copy prompts\brand.example.md prompts\brand.md` (bzw. `cp` unter macOS/Linux). Die eigene
+  `brand.md` ist privat (per `.gitignore`); ohne sie nutzt das Tool `brand.example.md` als
+  Fallback.
 - Den User fragen, ob er bereits ein Design-Beispiel oder Thumbnail-Vorlage hat, das er
   in `02_vorlagen/stil/` ablegen möchte – dann wird der Look daraus übernommen.
-- Falls kein Design vorhanden: nach den **Markenfarben** fragen (Akzentfarbe,
-  Hintergrundfarbe, Textfarbe) und diese in `prompts/brand.md` eintragen.
-- Will der User weder noch, bleibt die mitgelieferte Beispiel-Version stehen.
+- Nach den **Markenfarben** fragen (Akzentfarbe, Hintergrundfarbe, Textfarbe) und die
+  Platzhalter in `prompts/brand.md` damit ersetzen.
+- Will der User nichts angeben, bleiben die Platzhalter stehen (das Tool funktioniert auch so).
 
 ### 6. Eigene Bilder hinterlegen (optional)
 - Foto(s) von sich → `02_vorlagen/ich/` (Gesicht wird bewahrt).
